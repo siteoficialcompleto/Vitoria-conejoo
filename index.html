@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Área VIP</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(180deg,#0b0b0b,#1a0c20);
+color:white;
+text-align:center;
+}
+
+.container{
+max-width:420px;
+margin:auto;
+padding:20px;
+}
+
+.perfil{
+position:relative;
+margin-top:25px;
+}
+
+.perfil img{
+width:120px;
+height:120px;
+border-radius:100%;
+border:3px solid #ff2ed1;
+}
+
+.online{
+width:14px;
+height:14px;
+background:#00ff40;
+border-radius:50%;
+position:absolute;
+right:140px;
+top:85px;
+box-shadow:0 0 10px #00ff40;
+}
+
+.localizacao{
+margin-top:8px;
+font-size:13px;
+color:#aaa;
+}
+
+.assinantes{
+margin-top:6px;
+color:#00ffa6;
+font-size:14px;
+}
+
+.copy{
+margin-top:15px;
+font-size:15px;
+line-height:1.6;
+opacity:0.95;
+}
+
+button{
+width:100%;
+margin-top:15px;
+padding:14px;
+background:#ff2ed1;
+border:none;
+border-radius:10px;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+.previa{
+display:none;
+margin-top:15px;
+}
+
+.previa img{
+width:100%;
+border-radius:10px;
+margin-top:10px;
+}
+
+.planos{
+margin-top:25px;
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+.plano{
+background:rgba(255,255,255,0.05);
+padding:16px;
+border-radius:12px;
+cursor:pointer;
+transition:0.3s;
+border:1px solid rgba(255,255,255,0.1);
+text-align:left;
+}
+
+.plano:hover{
+transform:scale(1.03);
+}
+
+.selecionado{
+border:3px solid #ff2ed1;
+background:rgba(255,46,209,0.15);
+box-shadow:0 0 25px #ff2ed1;
+transform:scale(1.05);
+}
+
+.diamante{
+border:3px solid #00e5ff;
+box-shadow:0 0 25px #00e5ff;
+background:rgba(0,229,255,0.08);
+}
+
+.job{
+border:3px solid #ffae00;
+box-shadow:0 0 20px #ffae00;
+}
+
+.titulo{
+font-size:18px;
+font-weight:bold;
+}
+
+.descricao{
+font-size:13px;
+opacity:0.9;
+margin-top:5px;
+}
+
+.destaque{
+font-size:12px;
+color:#00e5ff;
+margin-bottom:5px;
+}
+
+.whatsapp{
+margin-top:20px;
+padding:16px;
+border-radius:10px;
+font-size:17px;
+background:gray;
+opacity:0.6;
+cursor:not-allowed;
+}
+
+.whatsapp.ativo{
+background:#25D366;
+opacity:1;
+cursor:pointer;
+box-shadow:0 0 12px #25D366;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="perfil">
+<img src="perfil.jpg">
+<div class="online"></div>
+</div>
+
+<h2>Área VIP 🔥</h2>
+
+<div id="local" class="localizacao">
+Detectando estado...
+</div>
+
+<div class="assinantes">
+👥 +2.347 assinantes na área privada
+</div>
+
+<p class="copy">
+Você encontrou um conteúdo que não aparece em redes sociais.
+
+Aqui ficam fotos privadas e conteúdos que só quem entra na área VIP consegue ver.
+
+Mais de <b>2 mil pessoas</b> já liberaram acesso.
+</p>
+
+<button onclick="abrirPrevia()">
+Ver prévias 🔥
+</button>
+
+<div class="previa" id="previa">
+
+<img src="foto1.jpg">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+
+</div>
+
+<div class="planos">
+
+<div class="plano" onclick="selecionarPlano(this,'Bronze')">
+<div class="titulo">🥉 Bronze — R$7,99</div>
+<div class="descricao">Fotos exclusivas.</div>
+</div>
+
+<div class="plano" onclick="selecionarPlano(this,'Prata')">
+<div class="titulo">🥈 Prata — R$15,99</div>
+<div class="descricao">Fotos + conteúdos privados.</div>
+</div>
+
+<div class="plano" onclick="selecionarPlano(this,'Ouro')">
+<div class="titulo">🥇 Ouro — R$24,99</div>
+<div class="descricao">Conteúdo completo + personalizado.</div>
+</div>
+
+<div class="plano diamante" onclick="selecionarPlano(this,'Diamante')">
+
+<div class="destaque">🔥 PLANO MAIS ESCOLHIDO</div>
+
+<div class="titulo">💎 Diamante — R$39,99</div>
+
+<div class="descricao">
+Acesso completo liberado + conteúdos personalizados.
+</div>
+
+</div>
+
+<div class="plano job" onclick="selecionarPlano(this,'Job')">
+<div class="titulo">🔥 Job — R$200</div>
+<div class="descricao">Experiência privada exclusiva.</div>
+</div>
+
+</div>
+
+<div id="whatsapp" class="whatsapp">
+Escolha um plano para liberar o WhatsApp
+</div>
+
+</div>
+
+<script>
+
+let planoEscolhido=""
+
+function selecionarPlano(elemento,plano){
+
+document.querySelectorAll(".plano").forEach(p=>{
+p.classList.remove("selecionado")
+})
+
+elemento.classList.add("selecionado")
+
+planoEscolhido=plano
+
+let botao=document.getElementById("whatsapp")
+
+botao.classList.add("ativo")
+botao.innerText="Falar no WhatsApp"
+
+botao.onclick=function(){
+
+let numero="3498174593"
+
+let mensagem="Olá, quero o plano "+planoEscolhido
+
+let url="https://wa.me/"+numero+"?text="+encodeURIComponent(mensagem)
+
+window.open(url)
+
+}
+
+}
+
+function abrirPrevia(){
+
+let p=document.getElementById("previa")
+
+p.style.display=p.style.display==="block"?"none":"block"
+
+}
+
+document.addEventListener("click", function(event){
+
+let clicouPlano = event.target.closest(".plano")
+let clicouWhatsapp = event.target.closest("#whatsapp")
+
+let botao = document.getElementById("whatsapp")
+
+if(!clicouPlano && !clicouWhatsapp){
+
+document.querySelectorAll(".plano").forEach(p=>{
+p.classList.remove("selecionado")
+})
+
+planoEscolhido=""
+
+botao.classList.remove("ativo")
+botao.innerText="Escolha um plano para liberar o WhatsApp"
+botao.onclick=null
+
+}
+
+})
+
+fetch("https://ipinfo.io/json")
+.then(res => res.json())
+.then(data => {
+
+let estado = data.region
+
+if(estado){
+document.getElementById("local").innerText = "🌎 Brasil, " + estado
+}else{
+document.getElementById("local").innerText = "🌎 Brasil"
+}
+
+})
+.catch(()=>{
+document.getElementById("local").innerText = "🌎 Brasil"
+})
+
+</script>
+
+</body>
+</html>
